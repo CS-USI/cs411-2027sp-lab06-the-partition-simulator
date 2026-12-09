@@ -29,7 +29,7 @@ Record the healthy baseline before separating replicas.
 
 - In `Lab6_Trace.md` or PDF, begin with both replicas at `v1`, version 1. **Partition A and B, then write `v2` to A.** If you write before the partition, B also receives `v2` and the stale-read case disappears.
 - Trace a read from B under CP and AP while partitioned. Record the returned value, accepted/rejected state, and possible-staleness flag for each policy.
-- Heal the partition and trace B's value again. State the supplied version rule: the higher version wins; A wins a tie.
+- Heal the partition and trace B's value again. State the included version rule: the higher version wins; A wins a tie.
 
 ## Part B Policy implementation (40 points)
 
@@ -37,13 +37,13 @@ Make the trade-off observable.
 
 - Complete `ReadCP` so it rejects reads when the two replicas cannot form the modeled quorum, even if a local copy exists.
 - Complete `ReadAP` so it returns the selected local copy and marks it possibly stale during a partition. A stale flag expresses uncertainty, not proof that the value differs.
-- Use the supplied `Heal` operation to reconcile state, then explain what safety and availability each policy chose during the partition.
+- Use the included `Heal` operation to reconcile state, then explain what safety and availability each policy chose during the partition.
 
 ## Part C Hash-ring change (30 points)
 
 Add or remove one node.
 
-- Complete `Owner` by hashing each node ID and key with the supplied FNV-1a function and choosing the first node clockwise, wrapping around when necessary. Node order in the input slice must not affect ownership.
+- Complete `Owner` by hashing each node ID and key with the included FNV-1a function and choosing the first node clockwise, wrapping around when necessary. Node order in the input slice must not affect ownership.
 - Add `north` to the ring containing `birch`, `cedar`, and `oak`. For the ten public-test keys, record owners before and after in the trace and calculate `100 × moved / total` percent.
 - Explain why only keys in the clockwise interval from the new node's predecessor to the new node should move. Name at least one unchanged key and one moved key from your table.
 
